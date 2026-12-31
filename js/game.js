@@ -33,7 +33,7 @@ function loop(now) {
   }
 
   Room.draw(ctx, t);
-  if (Room.id === "village") NPCS.forEach((n) => drawNPC(ctx, n));
+  NPCS.filter((n) => n.room === Room.id).forEach((n) => drawNPC(ctx, n));
   Monsters.draw(ctx);
   Skills.draw(ctx);
   Player.draw(ctx);

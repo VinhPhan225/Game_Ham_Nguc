@@ -59,3 +59,55 @@ Quái vật, máu, nhiều phòng và cửa, âm thanh.
 - Cổng tím: hầm ngục đánh quái. Cổng xanh: hang đá đào quặng.
 - Xu, cấp, chỉ số tự lưu trong trình duyệt.
 - File mới: `stats.js`, `monsters.js`, `mine.js`, `npc.js`, `ui.js`.
+
+## Quy trình Git: thử ở nhánh `test`, ổn mới vào `main`
+
+Tạo nhánh test (chỉ lần đầu):
+
+```powershell
+git switch main
+git switch -c test
+```
+
+Sửa code và đẩy lên nhánh test:
+
+```powershell
+git add .
+git commit -m "Thu tinh nang moi"
+git push -u origin test   # lần sau chỉ cần: git push
+```
+
+Test ổn thì gộp vào main:
+
+```powershell
+git switch main
+git pull
+git merge test
+git push
+```
+
+Làm tính năng tiếp theo:
+
+```powershell
+git switch test
+git merge main
+```
+
+Bỏ hẳn bản test bị hỏng (mất mọi thay đổi chưa gộp; commit trên `test` trước):
+
+```powershell
+git switch main
+git branch -D test
+git push origin --delete test   # nếu đã đẩy lên GitHub
+```
+
+Kiểm tra: `git branch` (nhánh hiện tại có dấu `*`), `git status`, `git log --oneline`.
+
+## Quay lại bản cũ
+
+```powershell
+git log --oneline                    # lấy mã commit
+git switch --detach <mã>             # chỉ chạy thử, xong: git switch main
+git revert HEAD --no-edit            # hủy commit mới nhất
+git restore --source=<mã> -- .       # đưa file về bản đó, rồi add và commit
+```

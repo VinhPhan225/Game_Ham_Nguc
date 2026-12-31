@@ -16,6 +16,7 @@ const sell = (label, key, price) => ({
 const NPCS = [
   {
     name: "Trưởng hang",
+    room: "village",
     x: 160,
     y: 40,
     colors: { h: "#d8d8d8", H: "#fff", C: "#6a3fa0", c: "#452870" },
@@ -39,17 +40,15 @@ const NPCS = [
   },
   {
     name: "Thợ mỏ",
-    x: 72,
-    y: 56,
+    room: "mine", // thợ mỏ ở trong hang đá
+    x: 40,
+    y: 140,
     colors: { h: "#d9a21b", H: "#ffd45a", C: "#4a6fa5", c: "#2f4a73" },
-    items: [
-      sell("đồng", "copper", 5),
-      sell("sắt", "iron", 12),
-      sell("vàng", "gold", 30),
-    ],
+    items: ORES.map((o) => sell(o.name, o.key, o.price)),
   },
   {
     name: "Thợ rèn hầm ngục",
+    room: "village",
     x: 248,
     y: 56,
     colors: { h: "#2b2233", H: "#4a3f55", C: "#8a5a30", c: "#5a3a1f" },
