@@ -2,6 +2,8 @@
 const Stats = {
   hp: 100,
   maxHp: 100,
+  mp: 50,
+  maxMp: 50,
   atk: 10,
   def: 0,
   lv: 1,
@@ -20,6 +22,8 @@ const Stats = {
   potion: 1,
   weapon: 0,
   armor: 0,
+  weaponEquipped: true,
+  armorEquipped: true,
   fire: false,
   nova: false,
 };
@@ -39,5 +43,7 @@ function gainExp(n) {
     Stats.atk += 2;
     Stats.maxHp += 10;
     Stats.hp = Stats.maxHp;
+    Stats.maxMp += 5;
+    Stats.mp = Stats.maxMp;
   }
 }

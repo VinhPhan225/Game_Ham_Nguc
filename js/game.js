@@ -8,10 +8,11 @@ function loop(now) {
     t = now / 1000;
   last = now;
 
-  if (!UI.npc) {
+  if (!UI.npc && !UI.bagOpen) {
     Player.update(dt);
     if (Input.down("KeyK")) Skills.fire(Player);
     if (Input.down("KeyL")) Skills.nova(Player);
+    Stats.mp = Math.min(Stats.maxMp, Stats.mp + 5 * dt); // hồi mana 5/giây
     Skills.update(dt);
     Monsters.update(dt);
     const p = Room.info.portals.find(
@@ -39,6 +40,7 @@ function loop(now) {
   Player.draw(ctx);
   Light.draw(ctx);
   UI.hud();
+  UI.bars();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

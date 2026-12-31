@@ -8,12 +8,41 @@
   </head>
   <body>
     <div id="hud"></div>
-    <canvas id="game" width="320" height="192"></canvas>
+    <div id="gameWrap">
+      <canvas id="game" width="320" height="192"></canvas>
+      <div id="charPanel">
+        <canvas
+          id="portrait"
+          width="42"
+          height="39"
+          title="Bấm để xem chỉ số"
+        ></canvas>
+        <div id="bars">
+          <div class="bar hp">
+            <div id="hpFill"></div>
+            <span id="hpText"></span>
+          </div>
+          <div class="bar mp">
+            <div id="mpFill"></div>
+            <span id="mpText"></span>
+          </div>
+        </div>
+      </div>
+      <div id="statBox" hidden></div>
+      <button id="bagBtn" title="Túi đồ (phím B)">Túi đồ</button>
+      <div id="bagPanel" hidden>
+        <div id="bagHead">
+          <b>Túi đồ — vật phẩm</b><button id="bagClose">Đóng (B)</button>
+        </div>
+        <div id="bagGrid"></div>
+        <div id="bagDetail">Bấm vào vật phẩm để xem và trang bị / sử dụng.</div>
+      </div>
+    </div>
     <div id="hint"></div>
     <div id="dialog" hidden></div>
     <p>
-      WASD: đi · J: chém/đập đá · K, L: chiêu đã mua · Space: lướt · E: nói
-      chuyện · H: uống máu
+      WASD: đi · J: chém/đập đá · K, L: chiêu đã mua · Space: lướt · B: túi đồ ·
+      E: nói chuyện · H: uống máu
     </p>
 
     <!-- Thứ tự nạp quan trọng -->

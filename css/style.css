@@ -56,3 +56,162 @@ p {
   border: 0;
   cursor: pointer;
 }
+
+/* Panel nhân vật: ảnh + thanh máu/mana, bấm ảnh hiện chỉ số */
+#charPanel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #2b2233;
+  border: 3px solid #e8dcc0;
+  padding: 8px 12px 8px 8px;
+}
+#portrait {
+  image-rendering: pixelated;
+  cursor: pointer;
+  background: #171221;
+}
+#bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(52vw, 240px);
+}
+.bar {
+  position: relative;
+  height: 16px;
+  background: #171221;
+  border: 2px solid #0d0a14;
+  overflow: hidden;
+}
+.bar > div {
+  height: 100%;
+  transition: width 0.2s;
+}
+#hpFill {
+  background: linear-gradient(#ff7a6b, #d63a2f);
+}
+#mpFill {
+  background: linear-gradient(#6bc5ff, #2f6fd6);
+}
+.bar span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+#statBox {
+  background: #2b2233;
+  border: 3px solid #e8dcc0;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+  cursor: pointer;
+}
+
+/* Thanh máu/mana + túi đồ nằm trong khung game */
+#gameWrap {
+  position: relative;
+  width: min(96vw, 960px, 140vh);
+}
+#gameWrap canvas#game {
+  width: 100%;
+  display: block;
+}
+#charPanel {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 4px 8px 4px 4px;
+  background: rgba(43, 34, 51, 0.88);
+}
+#portrait {
+  width: 42px;
+  height: 39px;
+}
+#bars {
+  width: min(34vw, 200px);
+}
+#statBox {
+  position: absolute;
+  top: 64px;
+  left: 8px;
+  z-index: 4;
+  background: rgba(43, 34, 51, 0.95);
+}
+#bagBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  font: inherit;
+  padding: 8px 14px;
+  cursor: pointer;
+  background: rgba(43, 34, 51, 0.92);
+  color: #ffd45a;
+  border: 3px solid #e8dcc0;
+}
+#bagPanel {
+  position: absolute;
+  inset: 8% 6%;
+  z-index: 5;
+  overflow: auto;
+  background: rgba(30, 24, 40, 0.97);
+  border: 3px solid #e8dcc0;
+  padding: 12px;
+}
+#bagPanel[hidden] {
+  display: none;
+}
+#bagHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+#bagHead button,
+#bagDetail button {
+  font: inherit;
+  padding: 6px 12px;
+  cursor: pointer;
+  background: #4a3f55;
+  color: #e8dcc0;
+  border: 2px solid #e8dcc0;
+}
+#bagGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+}
+.bagItem {
+  background: #241c31;
+  border: 2px solid #6e5947;
+  padding: 8px 4px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.bagItem:hover,
+.bagItem.sel {
+  border-color: #ffd45a;
+}
+.bagItem .icon {
+  font-size: 22px;
+  display: block;
+}
+.bagItem .eq {
+  color: #7efeff;
+  font-size: 12px;
+}
+#bagDetail {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}

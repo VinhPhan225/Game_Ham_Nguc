@@ -58,14 +58,14 @@ const NPCS = [
           `Vũ khí +${Stats.weapon + 1}: ${20 * (Stats.weapon + 1)} xu + 3 đồng (công +5)`,
         run: () =>
           pay(20 * (Stats.weapon + 1), { copper: 3 }) &&
-          (Stats.weapon++, (Stats.atk += 5)),
+          (Stats.weapon++, Stats.weaponEquipped && (Stats.atk += 5)),
       },
       {
         label: () =>
           `Giáp +${Stats.armor + 1}: ${25 * (Stats.armor + 1)} xu + 2 sắt (thủ +2)`,
         run: () =>
           pay(25 * (Stats.armor + 1), { iron: 2 }) &&
-          (Stats.armor++, (Stats.def += 2)),
+          (Stats.armor++, Stats.armorEquipped && (Stats.def += 2)),
       },
     ],
   },

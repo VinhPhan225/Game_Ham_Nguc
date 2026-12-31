@@ -21,12 +21,14 @@ const Skills = {
     Mine.hit(x, y);
   },
   fire(p) {
-    if (!Stats.fire || !this.ready("fire", 0.6)) return;
+    if (!Stats.fire || Stats.mp < 10 || !this.ready("fire", 0.6)) return;
+    Stats.mp -= 10;
     const [dx, dy] = p.dirVector();
     this.projectiles.push({ x: p.x + 5, y: p.y + 1, dx, dy });
   },
   nova(p) {
-    if (!Stats.nova || !this.ready("nova", 3)) return;
+    if (!Stats.nova || Stats.mp < 25 || !this.ready("nova", 3)) return;
+    Stats.mp -= 25;
     this.slash = { x: p.x + 5, y: p.y, t: 0.25, r: 44 };
     Monsters.damage(p.x + 5, p.y, 44, Stats.atk * 2);
   },
